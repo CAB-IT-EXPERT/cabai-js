@@ -1,0 +1,16 @@
+{% comment %}Basic public assistant. Replace the placeholder with your public ID. Install once in theme.liquid before the closing body tag.{% endcomment %}
+{% assign cab_id = 'YOUR_PUBLIC_ASSISTANT_ID' %}
+{% unless cab_id == 'YOUR_PUBLIC_ASSISTANT_ID' %}
+  <script async src="https://embed.cab-it.ro/v1/widget.js" data-assistant="{{ cab_id | escape }}"></script>
+  {% if product %}
+    <script>
+      (() => {
+        function sync() {
+          window.CABAI.setContext({ page: 'product', productId: {{ product.id | append: '' | json }} })
+        }
+        if (window.CABAI) sync()
+        else window.addEventListener('cabai:ready', sync, { once: true })
+      })()
+    </script>
+  {% endif %}
+{% endunless %}

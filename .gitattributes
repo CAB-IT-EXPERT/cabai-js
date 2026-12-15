@@ -1,0 +1,7 @@
+* text=auto eol=lf
+/cab-ai-client.cjs -text
+/browser/widget.js -text
+/docs/SDK*.md -text
+*.png binary
+*.gif binary
+*.webp binary

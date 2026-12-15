@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAB AI · Try the JavaScript SDK</title>
+  <link rel="icon" href="/symbol.png">
+  <link rel="stylesheet" href="/demo.css">
+  <script defer src="/demo.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/logo.png" width="116" alt="CAB AI">
+    <nav aria-label="Example">
+      <button id="shop" aria-pressed="true">Shop</button>
+      <button id="salon" aria-pressed="false">Appointments</button>
+    </nav>
+    <small>Local demo</small>
+  </header>
+  <section>
+    <div class="visual">
+      <img id="scene" src="/audio.webp" alt="">
+      <div><b id="tag">01 &nbsp; / &nbsp; COMMERCE</b>
+      <h1>Find the right pair.</h1><p id="subtitle">From a budget to a basket, in one chat.</p></div>
+    </div>
+    <article>
+      <div class="title"><img src="/symbol.png" width="36" alt=""> <div>CAB AI <small>Interactive example</small></div>
+        <button id="reset">↺ &nbsp;Reset</button>
+      </div>
+      <div id="chat" aria-live="polite"></div>
+      <div id="choices"></div>
+    </article>
+  </section>
+  <footer><span>JavaScript SDK</span><span>Sample data · No AI calls or payments</span></footer>
+</main>
+</body></html>

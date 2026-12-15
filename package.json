@@ -1,0 +1,14 @@
+{
+  "name": "@cab-it-expert/cabai-js",
+  "version": "1.0.0",
+  "description": "CAB AI JavaScript SDK for Node.js, browser loader and local commerce and booking demos",
+  "main": "./cab-ai-client.cjs",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "repository": { "type": "git", "url": "https://github.com/CAB-IT-EXPERT/cabai-js.git" },
+  "homepage": "https://ai.cab-it.ro/en/integrations",
+  "scripts": {
+    "start": "node examples/demo/server.cjs",
+    "test": "node --test tests/*.test.cjs"
+  }
+}
