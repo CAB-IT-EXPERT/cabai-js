@@ -35,6 +35,10 @@ Place the JSON block in the head of the authorized HTTPS homepage before the wid
 </script>
 ~~~
 
+## Personalization color
+
+Set `personalization` to `{ "color": "#7336dc" }` inside `setup` to change the assistant color. Quick replies and primary form actions automatically use the published color. Text switches between white and black for contrast.
+
 ## Optional account draft
 
 For a draft only, call on click in the private area and save in your account.

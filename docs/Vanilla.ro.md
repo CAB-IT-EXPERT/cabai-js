@@ -35,6 +35,10 @@ Pune blocul JSON în head, înaintea widgetului, pe pagina principală HTTPS a d
 </script>
 ~~~
 
+## Culoarea din Personalizare
+
+Adaugă `personalization` în obiectul `setup` cu valoarea `{ "color": "#7336dc" }` pentru a schimba culoarea asistentului. Butoanele rapide și acțiunile din formulare folosesc automat culoarea publicată. Textul devine alb sau negru, în funcție de contrast.
+
 ## Ciornă opțională în cont
 
 Doar pentru o ciornă, pornește apelul la clic din zona privată și salvează în cont.

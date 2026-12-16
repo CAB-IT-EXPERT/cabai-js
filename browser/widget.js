@@ -1,7 +1,7 @@
 (()=>{"use strict";const stub=document.currentScript;const runtime=document.createElement('script');
   for(const key of ['assistant','assistantId','integration','revision','sessionUrl'])if(stub.dataset[key])runtime.dataset[key]=stub.dataset[key];
   runtime.dataset.api="https://ai.cab-it.ro";runtime.dataset.cdn="https://cdn.cab-it.ro";
-  runtime.src="https://cdn.cab-it.ro/v1/widget.39890f525c76b0e009d7.js";runtime.async=true;
+  runtime.src="https://cdn.cab-it.ro/v1/widget.47f82f659d7a098cc6ca.js";runtime.async=true;
   runtime.onerror=()=>{
     if(stub.dataset.cabRetried==='1'){window.dispatchEvent(new CustomEvent('cabai:error',{detail:{code:'assets_unavailable'}}));return;}
     const fresh=document.createElement('script');for(const key of ['assistant','assistantId','integration','revision','sessionUrl'])if(stub.dataset[key])fresh.dataset[key]=stub.dataset[key];
