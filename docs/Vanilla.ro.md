@@ -2,7 +2,7 @@
 
 Adaugă o singură dată fragmentul generat din Studio pe domeniul autorizat. Nu este necesară o cheie API în pagină sau instalarea Node.js.
 
-Identificatorii de butoane sunt exemple. Creează doar butoanele de administrare necesare în zona autentificată. Adaptează datele și rutele la site. Conectează funcțiile de vizitator pe fiecare pagină unde apare widgetul.
+Publicarea automată nu cere butoane. Exemplele cu butoane sunt opționale pentru ciorne. Adaptează datele și rutele la site și conectează funcțiile vizitatorilor la fiecare încărcare.
 
 ~~~js
 function connect() {
@@ -12,9 +12,32 @@ if (window.CABAI) connect()
 else window.addEventListener("cabai:ready", connect, { once: true })
 ~~~
 
-## Configurare fără cheie
+## Publicare automată din Vanilla JS
 
-Pe domeniul autorizat, după cabai:ready, folosește un buton de instalare vizibil doar titularului. Apelul trebuie să pornească la clic. Confirmă în contul CAB AI. initializeWidget se aplică o dată, configureWidget modifică doar secțiunile trimise. Implicit salvezi ciorna. Adaugă publish: true doar pentru a publica întreaga ciornă, apoi reîncarcă pagina. Nu lăsa instrucțiuni private în codul public.
+Pune blocul JSON în head, înaintea widgetului, pe pagina principală HTTPS a domeniului autorizat. În WordPress folosește wp_head, în Shopify tema layout/theme.liquid. Completează ID-ul asistentului, originea exactă și numărul curent din window.CABAI.getState().revision. La încărcare, CAB AI citește direct HTML-ul de la / fără redirecționări. Cu publish: true publică automat, fără clic, cont deschis sau cheie. Alege configureWidget pentru actualizări sau initializeWidget pentru prima instalare. Folosește doar informații publice. După publicare verifică getPermissions() și scoate blocul. O versiune veche este ignorată. Dacă există o ciornă în Studio, rezolvă diferențele înainte de publicare. Pentru alte skill-uri, adaptează obiectul setup după exemplele de mai jos. Apelurile fără publish: true deschid separat editorul de ciorne din cont.
+
+~~~html
+<script type="application/json" id="cabai-setup">
+{
+  "assistant": "YOUR_ASSISTANT_ID",
+  "origin": "https://shop.example.com",
+  "publication": 123,
+  "action": "configureWidget",
+  "setup": {
+    "publish": true,
+    "skills": { "calendar-link": true, "slots": true, "book": true },
+    "booking": {
+      "mode": "conversation", "modes": { "book": "form" },
+      "timeZone": "Europe/Bucharest"
+    }
+  }
+}
+</script>
+~~~
+
+## Ciornă opțională în cont
+
+Doar pentru o ciornă, pornește apelul la clic din zona privată și salvează în cont.
 
 ~~~js
 document.querySelector("#setup").onclick = () => window.CABAI.initializeWidget({
@@ -22,7 +45,7 @@ document.querySelector("#setup").onclick = () => window.CABAI.initializeWidget({
   instructions: "Prezintă serviciile disponibile înainte să propui o programare.",
   tone: "friendly",
   skills: { "calendar-link": true, slots: true, book: true },
-  booking: { mode: "conversation", timeZone: "Europe/Bucharest",
+  booking: { mode: "conversation", modes: { book: "form" }, timeZone: "Europe/Bucharest",
     policies: { book: { mode: "allow", instructions: "Confirmă ziua și ora." } } }
 })
 ~~~
@@ -45,7 +68,7 @@ window.CABAI.setBookingHandler(async (request, { signal }) => {
 
 ## Catalog, recomandări, comparații, stoc și coș
 
-Importul înlocuiește imediat catalogul după confirmare. Folosește lista completă, maximum 1.000 de rânduri și 1 MiB. Prețurile sunt în unități minore. Selectează doar operațiile permise. Pentru un catalog extern, omite catalog și schimbă sursa. Pe Shopify folosește identificatorul variantei. Coșul nativ folosește sesiunea magazinului.
+Înlocuirea automată cere replaceCatalog: true și catalogRevision lângă setup în blocul JSON. Pentru primul import folosește 0. La o ciornă, importul rămâne imediat după confirmare. Folosește lista completă, maximum 1.000 de rânduri și 1 MiB. Prețurile sunt în unități minore. Selectează doar operațiile permise. Pentru un catalog extern, omite catalog și schimbă sursa. Pe Shopify folosește identificatorul variantei. Coșul nativ folosește sesiunea magazinului.
 
 ~~~js
 document.querySelector("#shop").onclick = () => window.CABAI.configureWidget({
@@ -108,6 +131,10 @@ document.querySelector("#details").onclick = () => window.CABAI.configureWidget(
   }
 })
 ~~~
+
+## Verificarea instalării
+
+Pentru o instalare existentă folosește configureWidget. Dacă apelezi explicit metoda cu publish: true, transmite exact obiectul setup din pagină și reîncarcă pagina după salvare. Blocul instalat înaintea widgetului face deja acest lucru automat. Verifică evenimentele cabai:setup și cabai:error. La site_setup_missing verifică sursa HTML de la /. La site_setup_mismatch verifică originea, ID-ul și conținutul. La studio_draft păstrează modificările din Studio.
 
 ## Verificare
 

@@ -2,7 +2,7 @@
 
 Install the Studio snippet once on the authorized domain. No API key or Node.js installation is needed on the website.
 
-The button IDs are examples. Create only the setup buttons you need in the authenticated area. Adapt the data and routes to your website. Register visitor handlers on each page that hosts the widget.
+Automatic publication needs no buttons. Button examples are optional for drafts. Adapt the routes and data to your site and connect visitor handlers on each load.
 
 ~~~js
 function connect() {
@@ -12,9 +12,32 @@ if (window.CABAI) connect()
 else window.addEventListener("cabai:ready", connect, { once: true })
 ~~~
 
-## Keyless setup
+## Automatic publication from Vanilla JS
 
-After cabai:ready on the authorized site, provide an installer button only to the operator. Run setup on click and approve in CAB AI. initializeWidget runs once. configureWidget updates the submitted sections. It saves a draft by default. Add publish: true to publish the entire draft, then reload. Keep private instructions out of public code.
+Place the JSON block in the head of the authorized HTTPS homepage before the widget. Use wp_head on WordPress or layout/theme.liquid on Shopify. Set the assistant ID, exact origin and current number from window.CABAI.getState().revision. CAB AI reads the original HTML at / without following redirects. With publish: true the widget publishes automatically without a click, login or API key. Use configureWidget for updates or initializeWidget for first setup. Include only public information. Check getPermissions() after publication and remove the block. Old versions are ignored. Resolve any Studio draft before publishing. Adapt setup using the examples below for other skills. Calls without publish: true open the separate account draft editor.
+
+~~~html
+<script type="application/json" id="cabai-setup">
+{
+  "assistant": "YOUR_ASSISTANT_ID",
+  "origin": "https://shop.example.com",
+  "publication": 123,
+  "action": "configureWidget",
+  "setup": {
+    "publish": true,
+    "skills": { "calendar-link": true, "slots": true, "book": true },
+    "booking": {
+      "mode": "conversation", "modes": { "book": "form" },
+      "timeZone": "Europe/Bucharest"
+    }
+  }
+}
+</script>
+~~~
+
+## Optional account draft
+
+For a draft only, call on click in the private area and save in your account.
 
 ~~~js
 document.querySelector("#setup").onclick = () => window.CABAI.initializeWidget({
@@ -22,7 +45,7 @@ document.querySelector("#setup").onclick = () => window.CABAI.initializeWidget({
   instructions: "Prezintă serviciile disponibile înainte să propui o programare.",
   tone: "friendly",
   skills: { "calendar-link": true, slots: true, book: true },
-  booking: { mode: "conversation", timeZone: "Europe/Bucharest",
+  booking: { mode: "conversation", modes: { book: "form" }, timeZone: "Europe/Bucharest",
     policies: { book: { mode: "allow", instructions: "Confirmă ziua și ora." } } }
 })
 ~~~
@@ -45,7 +68,7 @@ window.CABAI.setBookingHandler(async (request, { signal }) => {
 
 ## Catalog, recommendations, comparison, stock and cart
 
-An approved import immediately replaces the catalog. Supply the entire list, up to 1,000 rows and 1 MiB. Prices are in minor units. Keep only allowed operations. For an external catalog omit catalog and change the source. Use variant IDs on Shopify. Native carts use the store session.
+Automatic replacement requires replaceCatalog: true and catalogRevision next to setup in the JSON block. Use 0 for the first import. A draft import replaces the catalog upon approval. Supply the entire list, up to 1,000 rows and 1 MiB. Prices are in minor units. Keep only allowed operations. For an external catalog omit catalog and change the source. Use variant IDs on Shopify. Native carts use the store session.
 
 ~~~js
 document.querySelector("#shop").onclick = () => window.CABAI.configureWidget({
@@ -108,6 +131,10 @@ document.querySelector("#details").onclick = () => window.CABAI.configureWidget(
   }
 })
 ~~~
+
+## Installation checks
+
+Use configureWidget for existing installations. If calling the method directly with publish: true, pass the exact setup object from the page and reload after saving. The block before the widget already handles this automatically. Watch cabai:setup and cabai:error events. For site_setup_missing inspect the HTML source at /. For site_setup_mismatch check the origin, ID and content. For studio_draft preserve the Studio edits.
 
 ## Verification
 

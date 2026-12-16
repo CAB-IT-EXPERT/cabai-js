@@ -31,10 +31,29 @@ cab.permissions().then(({ scopes }) => console.log(scopes))
 
 În browser, încarcă scriptul o singură dată. Acesta descarcă automat versiunea corectă de pe CDN. Cheile private rămân pe server. Dacă integrarea folosește sesiuni semnate, generează sesiunea pe server pentru domeniul autorizat.
 
-Vanilla JS funcționează fără cheie API și fără Node.js la client. getPermissions() verifică automat funcțiile permise. La clic, initializeWidget sau configureWidget deschide confirmarea în cont. setBookingHandler conectează CRM-ul, iar setCartHandler conectează coșul.
+Vanilla JS funcționează fără cheie API și fără Node.js la client. getPermissions() verifică automat funcțiile permise. Pune blocul JSON în head, înaintea widgetului, pe pagina principală HTTPS a domeniului autorizat. În WordPress folosește wp_head, în Shopify tema layout/theme.liquid. Completează ID-ul asistentului, originea exactă și numărul curent din window.CABAI.getState().revision. La încărcare, CAB AI citește direct HTML-ul de la / fără redirecționări. Cu publish: true publică automat, fără clic, cont deschis sau cheie. Alege configureWidget pentru actualizări sau initializeWidget pentru prima instalare. Folosește doar informații publice. După publicare verifică getPermissions() și scoate blocul. O versiune veche este ignorată. Dacă există o ciornă în Studio, rezolvă diferențele înainte de publicare. Pentru alte skill-uri, adaptează obiectul setup după exemplele de mai jos. Apelurile fără publish: true deschid separat editorul de ciorne din cont. setBookingHandler conectează CRM-ul, iar setCartHandler conectează coșul.
 
 ~~~html
 <script src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID" async></script>
+~~~
+
+~~~html
+<script type="application/json" id="cabai-setup">
+{
+  "assistant": "YOUR_ASSISTANT_ID",
+  "origin": "https://shop.example.com",
+  "publication": 123,
+  "action": "configureWidget",
+  "setup": {
+    "publish": true,
+    "skills": { "calendar-link": true, "slots": true, "book": true },
+    "booking": {
+      "mode": "conversation", "modes": { "book": "form" },
+      "timeZone": "Europe/Bucharest"
+    }
+  }
+}
+</script>
 ~~~
 
 ## Exemple complete
@@ -1081,18 +1100,18 @@ window.CABAI.setContext({ page: "product", productId: "SKU-42", category: "books
 
 ### [`initializeWidget(setup)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-initializeWidget)
 
-Propune prima configurare din Vanilla JS. Titularul confirmă în CAB AI. Repetarea păstrează editările ulterioare.
+Aplică o singură dată setările prin cabai-setup și publish: true, fără confirmare manuală. Repetarea păstrează editările ulterioare.
 
 ~~~js
-window.CABAI.initializeWidget({ skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
+window.CABAI.initializeWidget({ publish: true, skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
 ~~~
 
 ### [`configureWidget(setup)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-configureWidget)
 
-La clic, deschide configurarea autorizată. Poți trimite instrucțiuni, skill-uri, programări, magazin și catalog.
+Cu publish: true publică automat configurația identică din cabai-setup. Fără publicare, propune o ciornă în cont.
 
 ~~~js
-window.CABAI.configureWidget({ instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
+window.CABAI.configureWidget({ publish: true, instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
 ~~~
 
 ### [`setBookingHandler(handler)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-setBookingHandler)

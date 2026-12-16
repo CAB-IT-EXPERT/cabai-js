@@ -31,10 +31,29 @@ cab.permissions().then(({ scopes }) => console.log(scopes))
 
 Load the script once in the browser. It fetches the correct version from the CDN. Keep private credentials on the server. If your integration uses signed sessions, issue the session on the server for the authorized domain.
 
-Vanilla JS needs no API key or Node.js on the customer site. getPermissions() lists available methods. On click, initializeWidget or configureWidget opens account approval. Use setBookingHandler for the CRM and setCartHandler for the cart.
+Vanilla JS needs no API key or Node.js on the customer site. getPermissions() lists available methods. Place the JSON block in the head of the authorized HTTPS homepage before the widget. Use wp_head on WordPress or layout/theme.liquid on Shopify. Set the assistant ID, exact origin and current number from window.CABAI.getState().revision. CAB AI reads the original HTML at / without following redirects. With publish: true the widget publishes automatically without a click, login or API key. Use configureWidget for updates or initializeWidget for first setup. Include only public information. Check getPermissions() after publication and remove the block. Old versions are ignored. Resolve any Studio draft before publishing. Adapt setup using the examples below for other skills. Calls without publish: true open the separate account draft editor. Use setBookingHandler for the CRM and setCartHandler for the cart.
 
 ~~~html
 <script src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID" async></script>
+~~~
+
+~~~html
+<script type="application/json" id="cabai-setup">
+{
+  "assistant": "YOUR_ASSISTANT_ID",
+  "origin": "https://shop.example.com",
+  "publication": 123,
+  "action": "configureWidget",
+  "setup": {
+    "publish": true,
+    "skills": { "calendar-link": true, "slots": true, "book": true },
+    "booking": {
+      "mode": "conversation", "modes": { "book": "form" },
+      "timeZone": "Europe/Bucharest"
+    }
+  }
+}
+</script>
 ~~~
 
 ## Full examples
@@ -1081,18 +1100,18 @@ window.CABAI.setContext({ page: "product", productId: "SKU-42", category: "books
 
 ### [`initializeWidget(setup)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-initializeWidget)
 
-Open a one-time setup proposal on click. The operator confirms it in CAB AI. Later Studio changes are preserved.
+Apply the cabai-setup settings once with publish: true without manual confirmation. Later Studio changes are preserved.
 
 ~~~js
-window.CABAI.initializeWidget({ skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
+window.CABAI.initializeWidget({ publish: true, skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
 ~~~
 
 ### [`configureWidget(setup)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-configureWidget)
 
-On click, propose assistant settings, instructions, bookings, store or catalog changes for confirmation in the CAB AI account.
+With publish: true, automatically publish the matching cabai-setup configuration. Otherwise open an account draft.
 
 ~~~js
-window.CABAI.configureWidget({ instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
+window.CABAI.configureWidget({ publish: true, instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
 ~~~
 
 ### [`setBookingHandler(handler)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-setBookingHandler)

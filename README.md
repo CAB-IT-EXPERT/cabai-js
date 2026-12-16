@@ -170,7 +170,7 @@ Both templates show a basic public installation. Use the complete Studio snippet
 
 ## Permissions and private data
 
-[Configure skills with Vanilla JS](docs/Vanilla.md) on an authorized website. Public actions follow current account access and published skills automatically. Use `initializeWidget` once or `configureWidget` to propose updates. An authorized operator reviews and confirms changes in CAB AI. Use `setBookingHandler` for the CRM and `setCartHandler` for the cart. No client API key is needed in page JavaScript.
+[Configure skills with Vanilla JS](docs/Vanilla.md) on an authorized website. Public actions follow current account access and published skills automatically. Use `initializeWidget` once or `configureWidget` for updates. Install the cabai-setup block with publish: true in the HTTPS homepage head to publish automatically. CAB AI verifies the site and current permissions. Use `setBookingHandler` for the CRM and `setCartHandler` for the cart. No client API key is needed in page JavaScript.
 
 For a stock button, call this function after the widget is ready. Supply a real SKU from your catalog. Display your usual contact option if the call returns false.
 
@@ -1290,18 +1290,18 @@ window.CABAI.setContext({ page: "product", productId: "SKU-42", category: "books
 
 ### [`initializeWidget(setup)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-initializeWidget)
 
-Open a one-time setup proposal on click. The operator confirms it in CAB AI. Later Studio changes are preserved.
+Apply the cabai-setup settings once with publish: true without manual confirmation. Later Studio changes are preserved.
 
 ~~~js
-window.CABAI.initializeWidget({ skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
+window.CABAI.initializeWidget({ publish: true, skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
 ~~~
 
 ### [`configureWidget(setup)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-configureWidget)
 
-On click, propose assistant settings, instructions, bookings, store or catalog changes for confirmation in the CAB AI account.
+With publish: true, automatically publish the matching cabai-setup configuration. Otherwise open an account draft.
 
 ~~~js
-window.CABAI.configureWidget({ instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
+window.CABAI.configureWidget({ publish: true, instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
 ~~~
 
 ### [`setBookingHandler(handler)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-setBookingHandler)

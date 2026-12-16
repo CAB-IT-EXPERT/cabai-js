@@ -148,7 +148,7 @@ Exemplele pentru teme acoperă instalarea publică simplă. Pentru sesiuni semna
 
 ## Ce poate face site-ul în numele vizitatorului
 
-Funcțiile disponibile urmează automat drepturile contului și skill-urile publicate. Folosește `initializeWidget` pentru prima configurare și `configureWidget` pentru actualizări. Confirmă propunerea în contul CAB AI. Conectează CRM-ul cu `setBookingHandler` și coșul cu `setCartHandler`.
+Funcțiile disponibile urmează automat drepturile contului și skill-urile publicate. Folosește `initializeWidget` pentru prima configurare și `configureWidget` pentru actualizări. Pune blocul cabai-setup cu publish: true în head pe pagina principală HTTPS. CAB AI verifică site-ul și drepturile curente și publică automat. Conectează CRM-ul cu `setBookingHandler` și coșul cu `setCartHandler`.
 
 ~~~js
 async function arataStoc(cod) {
@@ -1270,18 +1270,18 @@ window.CABAI.setContext({ page: "product", productId: "SKU-42", category: "books
 
 ### [`initializeWidget(setup)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-initializeWidget)
 
-Propune prima configurare din Vanilla JS. Titularul confirmă în CAB AI. Repetarea păstrează editările ulterioare.
+Aplică o singură dată setările prin cabai-setup și publish: true, fără confirmare manuală. Repetarea păstrează editările ulterioare.
 
 ~~~js
-window.CABAI.initializeWidget({ skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
+window.CABAI.initializeWidget({ publish: true, skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
 ~~~
 
 ### [`configureWidget(setup)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-configureWidget)
 
-La clic, deschide configurarea autorizată. Poți trimite instrucțiuni, skill-uri, programări, magazin și catalog.
+Cu publish: true publică automat configurația identică din cabai-setup. Fără publicare, propune o ciornă în cont.
 
 ~~~js
-window.CABAI.configureWidget({ instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
+window.CABAI.configureWidget({ publish: true, instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
 ~~~
 
 ### [`setBookingHandler(handler)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-setBookingHandler)
