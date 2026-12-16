@@ -31,7 +31,7 @@ cab.permissions().then(({ scopes }) => console.log(scopes))
 
 Load the script once in the browser. It fetches the correct version from the CDN. Keep private credentials on the server. If your integration uses signed sessions, issue the session on the server for the authorized domain.
 
-Studio → Installation and code → Vanilla JS permissions. Select methods, save and publish. Revocation applies on save. Inactive skills remain unavailable. getPermissions() lists only the optional methods currently allowed in allowed. Reload the page when the revision changes.
+Vanilla JS needs no API key or Node.js on the customer site. getPermissions() lists available methods. On click, initializeWidget or configureWidget opens account approval. Use setBookingHandler for the CRM and setCartHandler for the cart.
 
 ~~~html
 <script src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID" async></script>
@@ -989,7 +989,7 @@ Apply a test outcome in the local simulator only.
 await cab.simulateWallet(operatie.id, "confirmed", true)
 ~~~
 
-## Browser · Widget (49)
+## Browser · Widget (52)
 
 ### [`open()`](https://ai.cab-it.ro/en/docs/sdk-map#fn-open)
 
@@ -1079,6 +1079,30 @@ Replace the local page context and return the accepted fields. Supply page, prod
 window.CABAI.setContext({ page: "product", productId: "SKU-42", category: "books" })
 ~~~
 
+### [`initializeWidget(setup)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-initializeWidget)
+
+Open a one-time setup proposal on click. The operator confirms it in CAB AI. Later Studio changes are preserved.
+
+~~~js
+window.CABAI.initializeWidget({ skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
+~~~
+
+### [`configureWidget(setup)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-configureWidget)
+
+On click, propose assistant settings, instructions, bookings, store or catalog changes for confirmation in the CAB AI account.
+
+~~~js
+window.CABAI.configureWidget({ instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
+~~~
+
+### [`setBookingHandler(handler)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-setBookingHandler)
+
+Connect the website booking handler. Returns a function to disconnect.
+
+~~~js
+window.CABAI.setBookingHandler((request, options) => crm.handleBooking(request, options))
+~~~
+
 ### [`setCartHandler(handler)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-setCartHandler)
 
 Connect the widget to the store cart. The handler receives the variant, SKU, quantity, expected price, request ID and public variant data. It confirms success with {added: true}. Registration returns a function to disconnect.
@@ -1097,7 +1121,7 @@ const stop = window.CABAI.on("message.response", () => console.log("OK"))
 
 ### [`getPermissions()`](https://ai.cab-it.ro/en/docs/sdk-map#fn-getPermissions)
 
-Returns allowed with currently enabled optional methods, revision and signed. Access is checked on every call.
+Returns allowed with currently available methods, revision and signed. Access is checked on every call.
 
 ~~~js
 await window.CABAI.getPermissions()

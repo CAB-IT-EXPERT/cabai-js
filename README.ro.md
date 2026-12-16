@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/symbol.png" width="84" alt="CAB AI"></p>
 <h1 align="center">CAB AI · SDK JavaScript</h1>
+
+[Vanilla JS · programări, catalog, coș și instrucțiuni](docs/Vanilla.ro.md)
 <p align="center">De la „Ce găsesc sub 100 de lei?” la un produs în coș. De la o schimbare de plan la o programare mutată.</p>
 <p align="center"><a href="https://github.com/CAB-IT-EXPERT/cabai-js/archive/refs/heads/main.zip"><strong>Descarcă SDK-ul</strong></a> · <a href="docs/SDK.ro.md">Harta SDK</a> · <a href="examples">Exemple</a> · <a href="https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Start-RO">Wiki</a> · <a href="README.md">English</a></p>
 
@@ -88,7 +90,7 @@ flowchart LR
 
 ## Instalare pe site
 
-Publică asistentul în Studio și autorizează domeniul. Intră la **Instalare și cod**, copiază tot fragmentul și adaugă-l o singură dată în pagină. Pentru funcțiile opționale alege permisiunile Vanilla JS și publică modificările. Păstrează cheia API exclusiv pe server.
+Publică asistentul în Studio și autorizează domeniul. Intră la **Instalare și cod**, copiază tot fragmentul și adaugă-l o singură dată în pagină. [Configurează din Vanilla JS](docs/Vanilla.ro.md) programările, magazinul și celelalte skill-uri permise, fără cheie API în pagină și fără Node.js la client.
 
 ### Butonul tău de chat în Vanilla JS
 
@@ -146,7 +148,7 @@ Exemplele pentru teme acoperă instalarea publică simplă. Pentru sesiuni semna
 
 ## Ce poate face site-ul în numele vizitatorului
 
-Un asistent poate răspunde la întrebări despre stoc, iar tu decizi separat dacă un buton din site poate porni aceeași acțiune prin JavaScript. În **Studio → Instalare și cod → Permisiuni Vanilla JS**, selectează funcția, salvează și publică. Dacă o debifezi, accesul se retrage la salvare.
+Funcțiile disponibile urmează automat drepturile contului și skill-urile publicate. Folosește `initializeWidget` pentru prima configurare și `configureWidget` pentru actualizări. Confirmă propunerea în contul CAB AI. Conectează CRM-ul cu `setBookingHandler` și coșul cu `setCartHandler`.
 
 ~~~js
 async function arataStoc(cod) {
@@ -169,7 +171,7 @@ Apelează funcția după inițializare, când vizitatorul cere stocul. Dacă ac�
 
 ### Prezentarea serviciilor
 
-Un salon poate începe cu trei servicii, fiecare cu nume, durată și tarif. Configurează-le în Studio sau folosește funcția de server [setServices](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-setServices) pentru a actualiza ciorna. Verifică prețurile și publică. Dacă vrei și un buton pe site, acordă permisiunea pentru `showServices` și apeleaz-o la cererea vizitatorului. Pentru rezervarea efectivă conectează și calendarul.
+Un salon poate începe cu trei servicii, fiecare cu nume, durată și tarif. Configurează-le în Studio sau folosește funcția de server [setServices](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-setServices) pentru a actualiza ciorna. Verifică prețurile și publică. Dacă vrei și un buton pe site, apelează `showServices` la cererea vizitatorului. Pentru rezervarea efectivă conectează și calendarul.
 
 ### Verificări înainte de lansare
 
@@ -187,7 +189,7 @@ Un salon poate începe cu trei servicii, fiecare cu nume, durată și tarif. Con
 
 ## 🗺️ Harta completă a SDK-ului
 
-**165 funcții · 116 Node.js · 49 Vanilla JS**
+**168 funcții · 116 Node.js · 52 Vanilla JS**
 
 Alege un capitol, apoi deschide lista. Fiecare semnătură duce la documentația funcției. Exemplele sunt independente. Înlocuiește variabilele cu valorile tale și folosește await într-o funcție async. Operațiile de scriere, publicare și plată pot modifica date reale.
 
@@ -198,7 +200,7 @@ Alege un capitol, apoi deschide lista. Fiecare semnătură duce la documentația
 | [📚 Server · Antrenare și instalare (30)](#sdk-training) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Training) |
 | [💬 Server · Conversații și integrări (27)](#sdk-connections) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Connections) |
 | [🧾 Server · Abonamente și facturare (25)](#sdk-billing) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Billing) |
-| [🌐 Browser · Widget (49)](#sdk-widget) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Widget) |
+| [🌐 Browser · Widget (52)](#sdk-widget) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Widget) |
 
 <a id="sdk-accounts"></a>
 
@@ -1176,7 +1178,7 @@ await cab.simulateWallet(operatie.id, "confirmed", true)
 <a id="sdk-widget"></a>
 
 <details>
-<summary><strong>🌐 Browser · Widget (49)</strong></summary>
+<summary><strong>🌐 Browser · Widget (52)</strong></summary>
 
 ### [`open()`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-open)
 
@@ -1266,6 +1268,30 @@ await window.CABAI.sendMessage("Ce program aveți?")
 window.CABAI.setContext({ page: "product", productId: "SKU-42", category: "books" })
 ~~~
 
+### [`initializeWidget(setup)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-initializeWidget)
+
+Propune prima configurare din Vanilla JS. Titularul confirmă în CAB AI. Repetarea păstrează editările ulterioare.
+
+~~~js
+window.CABAI.initializeWidget({ skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
+~~~
+
+### [`configureWidget(setup)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-configureWidget)
+
+La clic, deschide configurarea autorizată. Poți trimite instrucțiuni, skill-uri, programări, magazin și catalog.
+
+~~~js
+window.CABAI.configureWidget({ instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
+~~~
+
+### [`setBookingHandler(handler)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-setBookingHandler)
+
+Conectează funcțiile CRM ale site-ului la cererile de programare. Întoarce o funcție de deconectare.
+
+~~~js
+window.CABAI.setBookingHandler((request, options) => crm.handleBooking(request, options))
+~~~
+
 ### [`setCartHandler(handler)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-setCartHandler)
 
 Leagă coșul site-ului de widget. Funcția magazinului primește varianta, codul SKU, cantitatea, prețul așteptat, identificatorul cererii și datele publice ale variantei. Ea confirmă succesul cu {added: true}. Înregistrarea întoarce o funcție de deconectare.
@@ -1284,7 +1310,7 @@ const stop = window.CABAI.on("message.response", () => console.log("OK"))
 
 ### [`getPermissions()`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-getPermissions)
 
-Întoarce allowed cu funcțiile opționale disponibile acum, revision și signed. Verifică din nou la fiecare acțiune.
+Întoarce allowed cu funcțiile disponibile acum, revision și signed. Verifică din nou la fiecare acțiune.
 
 ~~~js
 await window.CABAI.getPermissions()

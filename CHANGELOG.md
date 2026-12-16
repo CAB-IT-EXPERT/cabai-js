@@ -1,5 +1,12 @@
 # Release notes
 
+## Vanilla JS documentation · 2026-12-16
+
+- Added keyless website setup, account confirmation and CRM booking handlers.
+- Documented 52 browser methods and 116 Node.js methods, including cart and store examples.
+- Browser actions follow the published assistant and its current entitlements.
+
+
 ## 1.0.0 · First public GitHub edition
 
 - Download the standalone Node.js client and the browser loader together.

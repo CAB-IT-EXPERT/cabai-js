@@ -1,6 +1,9 @@
 <p align="center"><a href="https://ai.cab-it.ro/en"><img src="assets/symbol.png" width="86" alt="CAB AI"></a></p>
 
 <h1 align="center">CAB AI · JavaScript SDK</h1>
+
+[Vanilla JS setup · WordPress, Shopify, CRM and cart](docs/Vanilla.md) · [Română](docs/Vanilla.ro.md)
+
 <p align="center"><strong>Help a shopper find the right pair of headphones. Move a salon visit before the next call.</strong><br>
 Bring your catalog, booking calendar and customer support into the conversation.</p>
 
@@ -69,7 +72,7 @@ The two conversations use scripted questions with working SDK simulators. A live
 | --- | --- | --- |
 | Add a conversation to a website | [Browser loader](browser/widget.js) · [Installation](https://ai.cab-it.ro/en/integrations) | A published assistant and an approved domain |
 | Connect your application | [Node.js SDK](cab-ai-client.cjs) · [Server guide](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Node) | A scoped server credential |
-| Explore the interface | [Browser and Node.js reference](docs/SDK.md) · [Harta SDK](docs/SDK.ro.md) | 49 browser methods and 116 server methods in this edition |
+| Explore the interface | [Browser and Node.js reference](docs/SDK.md) · [Harta SDK](docs/SDK.ro.md) | 52 browser methods and 116 server methods in this edition |
 | Test a store or a calendar | [Interactive demo](examples/demo) | Local Node.js only |
 
 ## Examples
@@ -111,7 +114,7 @@ flowchart LR
 1. Choose the assistant for the intended website. Give it a specific goal, such as answering delivery questions. Add a short verified answer and check it in the preview.
 2. Connect the catalog or booking provider only if you need it. Start with one product or one service you can easily verify.
 3. Enable the required skills and authorize the domain where visitors will open chat. Confirm that your preview and public domains match the installation you are testing.
-4. Save the draft, review the assistant and publish. Copy the full generated snippet. If you also use custom JavaScript controls, grant just the optional methods those controls require.
+4. Save the draft, review the assistant and publish. Copy the full generated snippet.
 
 <a id="browser"></a>
 
@@ -127,7 +130,7 @@ if (window.CABAI) ready()
 else window.addEventListener('cabai:ready', ready, { once: true })
 ~~~
 
-Add a button with `id="help"` before this script. Only use public settings in the browser. Enable optional functions in Studio and publish the assistant. For private data, verify the visitor on your server first.
+Add a button with `id="help"` before this script. Only use public settings in the browser. Use getPermissions() to discover published features. For private data, verify the visitor on your server first.
 
 Use [the Vanilla JS files](examples/vanilla) to keep the custom button disabled until chat is ready. Test once with an empty browser cache and once with the widget already available. When your site changes pages without a full reload, keep a single widget instance and update its context to reflect the new page.
 
@@ -167,7 +170,7 @@ Both templates show a basic public installation. Use the complete Studio snippet
 
 ## Permissions and private data
 
-A page can open a published assistant without permission to run arbitrary administrative actions. Optional browser features are configured in **Studio → Installation and code → Vanilla JS permissions**. Select the function, save and publish. Removing a permission takes effect on save. A plan or skill restriction still applies.
+[Configure skills with Vanilla JS](docs/Vanilla.md) on an authorized website. Public actions follow current account access and published skills automatically. Use `initializeWidget` once or `configureWidget` to propose updates. An authorized operator reviews and confirms changes in CAB AI. Use `setBookingHandler` for the CRM and `setCartHandler` for the cart. No client API key is needed in page JavaScript.
 
 For a stock button, call this function after the widget is ready. Supply a real SKU from your catalog. Display your usual contact option if the call returns false.
 
@@ -191,7 +194,7 @@ async function askAboutStock(sku) {
 ## Launch checklist
 
 - [ ] One assistant appears on desktop and phone, in the intended language.
-- [ ] An authorized page can open chat. Optional controls handle unavailable permissions gracefully.
+- [ ] An authorized page can open chat. Controls handle unavailable skills gracefully.
 - [ ] A product lookup matches the current price, variant, currency and availability.
 - [ ] A cart action requires confirmation and is safe to retry.
 - [ ] A booking change releases the original slot only when the replacement succeeds.
@@ -206,7 +209,7 @@ If something looks wrong, isolate the smallest failing step with the [diagnostic
 
 ## 🗺️ Complete SDK map
 
-**165 methods · 116 Node.js · 49 Vanilla JS**
+**168 methods · 116 Node.js · 52 Vanilla JS**
 
 Pick a chapter and expand it. Each signature links to the corresponding online documentation. Each snippet is a separate example. Supply the variables and IDs for your own integration. Run await inside an async function. Review write, publishing and payment operations before execution. They can change live data.
 
@@ -217,7 +220,7 @@ Pick a chapter and expand it. Each signature links to the corresponding online d
 | [📚 Server · Training and installation (30)](#sdk-training) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Training) |
 | [💬 Server · Conversations and integrations (27)](#sdk-connections) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Connections) |
 | [🧾 Server · Subscriptions and billing (25)](#sdk-billing) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Billing) |
-| [🌐 Browser · Widget (49)](#sdk-widget) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Widget) |
+| [🌐 Browser · Widget (52)](#sdk-widget) | [Wiki ↗](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Widget) |
 
 <a id="sdk-accounts"></a>
 
@@ -1195,7 +1198,7 @@ await cab.simulateWallet(operatie.id, "confirmed", true)
 <a id="sdk-widget"></a>
 
 <details>
-<summary><strong>🌐 Browser · Widget (49)</strong></summary>
+<summary><strong>🌐 Browser · Widget (52)</strong></summary>
 
 ### [`open()`](https://ai.cab-it.ro/en/docs/sdk-map#fn-open)
 
@@ -1285,6 +1288,30 @@ Replace the local page context and return the accepted fields. Supply page, prod
 window.CABAI.setContext({ page: "product", productId: "SKU-42", category: "books" })
 ~~~
 
+### [`initializeWidget(setup)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-initializeWidget)
+
+Open a one-time setup proposal on click. The operator confirms it in CAB AI. Later Studio changes are preserved.
+
+~~~js
+window.CABAI.initializeWidget({ skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
+~~~
+
+### [`configureWidget(setup)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-configureWidget)
+
+On click, propose assistant settings, instructions, bookings, store or catalog changes for confirmation in the CAB AI account.
+
+~~~js
+window.CABAI.configureWidget({ instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
+~~~
+
+### [`setBookingHandler(handler)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-setBookingHandler)
+
+Connect the website booking handler. Returns a function to disconnect.
+
+~~~js
+window.CABAI.setBookingHandler((request, options) => crm.handleBooking(request, options))
+~~~
+
 ### [`setCartHandler(handler)`](https://ai.cab-it.ro/en/docs/sdk-map#fn-setCartHandler)
 
 Connect the widget to the store cart. The handler receives the variant, SKU, quantity, expected price, request ID and public variant data. It confirms success with {added: true}. Registration returns a function to disconnect.
@@ -1303,7 +1330,7 @@ const stop = window.CABAI.on("message.response", () => console.log("OK"))
 
 ### [`getPermissions()`](https://ai.cab-it.ro/en/docs/sdk-map#fn-getPermissions)
 
-Returns allowed with currently enabled optional methods, revision and signed. Access is checked on every call.
+Returns allowed with currently available methods, revision and signed. Access is checked on every call.
 
 ~~~js
 await window.CABAI.getPermissions()

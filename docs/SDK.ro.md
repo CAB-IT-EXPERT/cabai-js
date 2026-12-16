@@ -31,7 +31,7 @@ cab.permissions().then(({ scopes }) => console.log(scopes))
 
 În browser, încarcă scriptul o singură dată. Acesta descarcă automat versiunea corectă de pe CDN. Cheile private rămân pe server. Dacă integrarea folosește sesiuni semnate, generează sesiunea pe server pentru domeniul autorizat.
 
-Studio → Instalare și cod → Permisiuni Vanilla JS. Alege funcțiile, salvează și publică. Retragerea accesului se aplică la salvare. Un skill inactiv rămâne indisponibil. getPermissions() întoarce în allowed numai metodele opționale permise acum. Dacă revizia s-a schimbat, reîncarcă pagina.
+Vanilla JS funcționează fără cheie API și fără Node.js la client. getPermissions() verifică automat funcțiile permise. La clic, initializeWidget sau configureWidget deschide confirmarea în cont. setBookingHandler conectează CRM-ul, iar setCartHandler conectează coșul.
 
 ~~~html
 <script src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID" async></script>
@@ -989,7 +989,7 @@ Aplică rezultatul unei operații în simulatorul local, de exemplu confirmed, d
 await cab.simulateWallet(operatie.id, "confirmed", true)
 ~~~
 
-## Browser · Widget (49)
+## Browser · Widget (52)
 
 ### [`open()`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-open)
 
@@ -1079,6 +1079,30 @@ await window.CABAI.sendMessage("Ce program aveți?")
 window.CABAI.setContext({ page: "product", productId: "SKU-42", category: "books" })
 ~~~
 
+### [`initializeWidget(setup)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-initializeWidget)
+
+Propune prima configurare din Vanilla JS. Titularul confirmă în CAB AI. Repetarea păstrează editările ulterioare.
+
+~~~js
+window.CABAI.initializeWidget({ skills: { "calendar-link": true, slots: true, book: true }, booking: { mode: "conversation" } })
+~~~
+
+### [`configureWidget(setup)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-configureWidget)
+
+La clic, deschide configurarea autorizată. Poți trimite instrucțiuni, skill-uri, programări, magazin și catalog.
+
+~~~js
+window.CABAI.configureWidget({ instructions: "Prezintă serviciile disponibile.", tone: "friendly" })
+~~~
+
+### [`setBookingHandler(handler)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-setBookingHandler)
+
+Conectează funcțiile CRM ale site-ului la cererile de programare. Întoarce o funcție de deconectare.
+
+~~~js
+window.CABAI.setBookingHandler((request, options) => crm.handleBooking(request, options))
+~~~
+
 ### [`setCartHandler(handler)`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-setCartHandler)
 
 Leagă coșul site-ului de widget. Funcția magazinului primește varianta, codul SKU, cantitatea, prețul așteptat, identificatorul cererii și datele publice ale variantei. Ea confirmă succesul cu {added: true}. Înregistrarea întoarce o funcție de deconectare.
@@ -1097,7 +1121,7 @@ const stop = window.CABAI.on("message.response", () => console.log("OK"))
 
 ### [`getPermissions()`](https://ai.cab-it.ro/ro/documentatie/harta-sdk#fn-getPermissions)
 
-Întoarce allowed cu funcțiile opționale disponibile acum, revision și signed. Verifică din nou la fiecare acțiune.
+Întoarce allowed cu funcțiile disponibile acum, revision și signed. Verifică din nou la fiecare acțiune.
 
 ~~~js
 await window.CABAI.getPermissions()

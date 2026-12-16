@@ -15,7 +15,7 @@ const introductions = [
   'Connect your knowledge sources and install the widget. Confirm that the published assistant is using the intended content and never include server credentials in a page.',
   'Connect service data, conversations, shopping and scheduling. Test with invented records. Check the visitor’s identity on your server before reading a private record.',
   'Use these calls only from an authorized backend. Some operations affect real subscriptions or payments. Start with a read and review the amount and account before making a change.',
-  'Load the Studio snippet once. After cabai:ready, start with open(). For optional actions check getPermissions() and handle a refusal even after an earlier successful check.'
+  'Load the Studio snippet once. After cabai:ready, start with open(). For skill actions check getPermissions() and handle a refusal even after an earlier successful check.'
 ];
 const read = file => fs.readFileSync(file, 'utf8').replaceAll('\r\n','\n');
 const update = (file, next) => {
