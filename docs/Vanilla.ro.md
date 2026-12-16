@@ -50,13 +50,13 @@ document.querySelector("#setup").onclick = () => window.CABAI.initializeWidget({
   tone: "friendly",
   skills: { "calendar-link": true, slots: true, book: true },
   booking: { mode: "conversation", modes: { book: "form" }, timeZone: "Europe/Bucharest",
-    policies: { book: { mode: "allow", instructions: "Confirmă ziua și ora." } } }
+    policies: { book: { mode: "allow", instructions: "La pending, explică salvarea și mulțumește pentru încredere. Pentru confirmare îndrumă vizitatorul spre telefon, WhatsApp sau e-mail." } } }
 })
 ~~~
 
 ## Programări în CRM și WordPress
 
-În WordPress, încarcă JavaScript din modulul site-ului sau prin wp_footer. Conectează funcția CRM după fiecare încărcare. Înlocuiește calea cu ruta existentă. Site-ul verifică identitatea și drepturile, protecția CSRF, disponibilitatea și unicitatea requestId. Pentru citire întoarce slots cu id, start și end în format ISO cu fus orar. Pentru scriere verifică confirm și întoarce state și reference. Activează reschedule și cancel doar pentru programări verificate. Cu lookup activ, răspunsul conține bookings.
+În WordPress, încarcă JavaScript din modulul site-ului sau prin wp_footer. Conectează funcția CRM după fiecare încărcare. Înlocuiește calea cu ruta existentă. Site-ul verifică identitatea și drepturile, protecția CSRF, disponibilitatea și unicitatea requestId. Pentru citire întoarce slots cu id, start și end în format ISO cu fus orar. Pentru scriere verifică confirm și întoarce state și reference. Activează reschedule și cancel doar pentru programări verificate. Cu lookup activ, răspunsul conține bookings. Primul mesaj după salvare ține cont de instrucțiunile publicate ale asistentului și de politica operației. Cu pending, cererea s-a înregistrat și mai trebuie confirmată. În booking.policies.book.instructions poți cere să mulțumească și să îndrume vizitatorul către telefon, WhatsApp sau e-mail pentru confirmare. CAB AI afișează ca text datele publice active. Pentru un canal neconfigurat, verifică dacă valoarea din instrucțiuni coincide cu un link public din pagina principală HTTPS a domeniului autorizat. Nu include date private în codul paginii.
 
 ~~~js
 window.CABAI.setBookingHandler(async (request, { signal }) => {

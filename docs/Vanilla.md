@@ -50,13 +50,13 @@ document.querySelector("#setup").onclick = () => window.CABAI.initializeWidget({
   tone: "friendly",
   skills: { "calendar-link": true, slots: true, book: true },
   booking: { mode: "conversation", modes: { book: "form" }, timeZone: "Europe/Bucharest",
-    policies: { book: { mode: "allow", instructions: "Confirmă ziua și ora." } } }
+    policies: { book: { mode: "allow", instructions: "La pending, explică salvarea și mulțumește pentru încredere. Pentru confirmare îndrumă vizitatorul spre telefon, WhatsApp sau e-mail." } } }
 })
 ~~~
 
 ## CRM bookings and WordPress
 
-In WordPress, load JavaScript in the site plugin or wp_footer. Register the CRM handler on each page load. Replace the path with the existing route. The site validates identity, access, CSRF, availability and requestId uniqueness. Return slots with id, start and end as ISO timestamps with offsets. For writes check confirm and return state and reference. Enable reschedule and cancel only for verified bookings. With lookup enabled, return bookings.
+In WordPress, load JavaScript in the site plugin or wp_footer. Register the CRM handler on each page load. Replace the path with the existing route. The site validates identity, access, CSRF, availability and requestId uniqueness. Return slots with id, start and end as ISO timestamps with offsets. For writes check confirm and return state and reference. Enable reschedule and cancel only for verified bookings. With lookup enabled, return bookings. The first reply after saving uses the published assistant instructions and the policy for the current operation. With pending, the request has been saved and still needs confirmation. In booking.policies.book.instructions you can ask the assistant to thank the visitor and direct them to phone, WhatsApp or email for confirmation. CAB AI displays active public contact details as text. For an unconfigured channel, it checks that the value in the instructions matches a public link on the authorized HTTPS homepage. Keep private details out of page code.
 
 ~~~js
 window.CABAI.setBookingHandler(async (request, { signal }) => {
