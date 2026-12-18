@@ -1,9 +1,14 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAB AI · Browser example</title>
+<script defer src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID"></script>
+<script defer id="cabai-config" data-assistant="YOUR_ASSISTANT_ID" src="/chat.js"></script>
+</head>
+<body>
 <h1>Talk to our assistant</h1>
-<p id="status" role="status">Waiting for the widget. Add your Studio snippet on an authorized site.</p>
+<p id="status" role="status">Waiting for the widget. Use your public assistant ID twice on an authorized site.</p>
 <button id="open" disabled>Open chat</button>
-<script src="./chat.js"></script>
-<!-- Paste the public widget snippet from Studio here, exactly once. -->
+</body>
 </html>

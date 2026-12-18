@@ -13,7 +13,7 @@ Start with the [local demo](demo). Run `npm start` at the repository root and us
 
 You need your own CAB AI installation to use these on a site.
 
-- **[Vanilla JS](vanilla)** · Copy both files into an authorized test domain. Insert the exact Studio snippet where indicated. After the widget signals readiness, use **Open chat**.
+- **[Vanilla JS](vanilla)** · Copy both files into an authorized test domain. Replace both ID placeholders, preserve Studio session attributes and serve chat.js at /chat.js. After the widget signals readiness, use **Open chat**.
 - **[Node.js](node/check.cjs)** · Provide `CAB_CLIENT_API_TOKEN` to the server process. Run `node examples/node/check.cjs`. This reads the scopes of the credential.
 - **[WordPress](wordpress/cabai.php)** · Copy the PHP file into `wp-content/plugins/cabai/cabai.php` and define `CABAI_PUBLIC_ASSISTANT` in `wp-config.php` with the public assistant ID. Activate the plugin in a test site. Your theme must call `wp_footer()`.
 - **[Shopify Beta](shopify/widget.liquid)** · In a theme copy, substitute your public assistant ID and paste the block before the closing body tag in `theme.liquid`. Preview a product page. Map its ID to your catalog.

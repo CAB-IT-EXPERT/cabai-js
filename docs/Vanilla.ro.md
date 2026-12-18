@@ -1,6 +1,13 @@
 # Configurarea widgetului direct din Vanilla JS
 
-Adaugă o singură dată fragmentul generat din Studio pe domeniul autorizat. Nu este necesară o cheie API în pagină sau instalarea Node.js.
+În Studio, alege **Instalare și cod → Vanilla JS**. Pune ambele scripturi în `<head>` pe domeniul autorizat. Înlocuiește `YOUR_ASSISTANT_ID` în ambele locuri și păstrează atributele de sesiune din Studio. Înlocuiește instalarea simplă dacă există deja.
+
+~~~html
+<script defer src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID"></script>
+<script defer id="cabai-config" data-assistant="YOUR_ASSISTANT_ID" src="/chat.js"></script>
+~~~
+
+Primul script încarcă widgetul. Al doilea rulează codul tău. Salvează [chat.js](../examples/vanilla/chat.js) la rădăcina site-ului și adaugă [butonul din exemplu](../examples/vanilla/index.html) în pagină. Când butonul devine activ, apasă-l și verifică dacă se deschide o singură conversație.
 
 Publicarea automată nu cere butoane. Exemplele cu butoane sunt opționale pentru ciorne. Adaptează datele și rutele la site și conectează funcțiile vizitatorilor la fiecare încărcare.
 
@@ -8,7 +15,7 @@ Publicarea automată nu cere butoane. Exemplele cu butoane sunt opționale pentr
 function connect() {
   window.CABAI.getPermissions().then(({ allowed }) => console.log(allowed))
 }
-if (window.CABAI) connect()
+if (typeof window.CABAI?.getPermissions === 'function') connect()
 else window.addEventListener("cabai:ready", connect, { once: true })
 ~~~
 

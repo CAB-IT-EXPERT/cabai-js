@@ -1,6 +1,13 @@
 # Configure the widget from Vanilla JS
 
-Install the Studio snippet once on the authorized domain. No API key or Node.js installation is needed on the website.
+Choose **Installation and code → Vanilla JS** in Studio. Put both scripts in `<head>` on your approved domain. Replace both `YOUR_ASSISTANT_ID` values and keep the session attributes from Studio. Replace any existing simple installation.
+
+~~~html
+<script defer src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID"></script>
+<script defer id="cabai-config" data-assistant="YOUR_ASSISTANT_ID" src="/chat.js"></script>
+~~~
+
+The first script loads the widget. The second runs your code. Serve [chat.js](../examples/vanilla/chat.js) at the site root and add the [example button](../examples/vanilla/index.html) to the page. Once the button becomes active, click it and check that one chat opens.
 
 Automatic publication needs no buttons. Button examples are optional for drafts. Adapt the routes and data to your site and connect visitor handlers on each load.
 
@@ -8,7 +15,7 @@ Automatic publication needs no buttons. Button examples are optional for drafts.
 function connect() {
   window.CABAI.getPermissions().then(({ allowed }) => console.log(allowed))
 }
-if (window.CABAI) connect()
+if (typeof window.CABAI?.getPermissions === 'function') connect()
 else window.addEventListener("cabai:ready", connect, { once: true })
 ~~~
 

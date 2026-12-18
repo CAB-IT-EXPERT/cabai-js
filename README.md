@@ -1,11 +1,14 @@
-<p align="center"><a href="https://ai.cab-it.ro/en"><img src="assets/symbol.png" width="86" alt="CAB AI"></a></p>
+<p align="center"><a href="https://ai.cab-it.ro/en"><img width="154" src="assets/symbol.png" alt="CAB AI"></a></p>
 
 <h1 align="center">CAB AI · JavaScript SDK</h1>
 
-[Vanilla JS setup · WordPress, Shopify, CRM and cart](docs/Vanilla.md) · [Română](docs/Vanilla.ro.md)
+<p align="center">Add an assistant to your site. Let visitors compare products, select an available variant or reschedule an appointment in the chat.</p>
 
-<p align="center"><strong>Help a shopper find the right pair of headphones. Move a salon visit before the next call.</strong><br>
-Bring your catalog, booking calendar and customer support into the conversation.</p>
+<p align="center">
+<a href="https://www.npmjs.com/package/@cab-it-expert/cabai-js"><img src="assets/npm.svg" alt="npm"></a> &nbsp;
+<a href="https://ai.cab-it.ro/en/docs"><img src="assets/docs.svg" alt="Documentation"></a> &nbsp;
+<a href="examples/README.md"><img src="assets/examples.svg" alt="Examples"></a>
+</p>
 
 <p align="center"><a href="https://github.com/CAB-IT-EXPERT/cabai-js/archive/refs/heads/main.zip"><strong>Download SDK (.zip)</strong></a> &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/CAB-IT-EXPERT/cabai-js/main/cab-ai-client.cjs">Node.js file</a> &nbsp; · &nbsp; <a href="#examples">Examples</a> &nbsp; · &nbsp; <a href="https://github.com/CAB-IT-EXPERT/cabai-js/wiki">Wiki</a> &nbsp; · &nbsp; <a href="README.ro.md">Română</a></p>
 
@@ -16,6 +19,37 @@ Bring your catalog, booking calendar and customer support into the conversation.
 <p align="center"><sub>Two interactive examples · Local sample data · No sign-up, AI usage or payments in the demo</sub></p>
 
 <a id="install"></a>
+
+## Vanilla JS · two scripts on your page
+
+Choose **Installation and code → Vanilla JS** in Studio. Put both scripts in `<head>` on your approved domain. Replace both `YOUR_ASSISTANT_ID` values and keep the session attributes from Studio. Replace any existing simple installation.
+
+~~~html
+<script defer src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID"></script>
+<script defer id="cabai-config" data-assistant="YOUR_ASSISTANT_ID" src="/chat.js"></script>
+~~~
+
+The first script loads the widget. The second runs your code. Serve [chat.js](examples/vanilla/chat.js) at the site root and add the [example button](examples/vanilla/index.html) to the page. Once the button becomes active, click it and check that one chat opens.
+
+[Browser setup and operations](docs/Vanilla.md)
+
+## Node.js · npm
+
+Run this in your server project with Node.js 24.
+
+~~~sh
+npm install @cab-it-expert/cabai-js
+~~~
+
+~~~js
+const { client } = require("@cab-it-expert/cabai-js")
+~~~
+
+Keep private credentials on the server. For examples below that use the downloaded file, replace the local require path with the package name.
+
+| Compare products | Choose an available slot |
+| --- | --- |
+| ![Shop](assets/shop.png) | ![Calendar](assets/slots.png) |
 
 ## Try it in a minute
 

@@ -1,8 +1,15 @@
-<p align="center"><img src="assets/symbol.png" width="84" alt="CAB AI"></p>
+<p align="center"><a href="https://ai.cab-it.ro/ro"><img width="154" src="assets/symbol.png" alt="CAB AI"></a></p>
+
 <h1 align="center">CAB AI · SDK JavaScript</h1>
 
-[Vanilla JS · programări, catalog, coș și instrucțiuni](docs/Vanilla.ro.md)
-<p align="center">De la „Ce găsesc sub 100 de lei?” la un produs în coș. De la o schimbare de plan la o programare mutată.</p>
+<p align="center">Adaugă un asistent pe site. Ajută vizitatorii să compare produse, să aleagă o variantă disponibilă sau să mute o programare direct din conversație.</p>
+
+<p align="center">
+<a href="https://www.npmjs.com/package/@cab-it-expert/cabai-js"><img src="assets/npm.svg" alt="npm"></a> &nbsp;
+<a href="https://ai.cab-it.ro/ro/documentatie"><img src="assets/docs.ro.svg" alt="Documentație"></a> &nbsp;
+<a href="examples/README.md"><img src="assets/examples.ro.svg" alt="Exemple"></a>
+</p>
+
 <p align="center"><a href="https://github.com/CAB-IT-EXPERT/cabai-js/archive/refs/heads/main.zip"><strong>Descarcă SDK-ul</strong></a> · <a href="docs/SDK.ro.md">Harta SDK</a> · <a href="examples">Exemple</a> · <a href="https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Start-RO">Wiki</a> · <a href="README.md">English</a></p>
 
 > [🚀 Instalare](#instalare) · [🎧 Magazin](#magazin) · [📅 Programări](#programari) · [🧩 Exemple](#exemple) · [🌐 Browser](#browser) · [🟢 Node.js](#server) · [🔐 Acces](#acces) · [🗺️ Harta SDK](#sdk-map) · [📚 Wiki](https://github.com/CAB-IT-EXPERT/cabai-js/wiki/Start-RO)
@@ -10,6 +17,37 @@
 ![Magazin și programări în demonstrația locală](assets/tour.gif)
 
 <a id="instalare"></a>
+
+## Vanilla JS · două scripturi în pagină
+
+În Studio, alege **Instalare și cod → Vanilla JS**. Pune ambele scripturi în `<head>` pe domeniul autorizat. Înlocuiește `YOUR_ASSISTANT_ID` în ambele locuri și păstrează atributele de sesiune din Studio. Înlocuiește instalarea simplă dacă există deja.
+
+~~~html
+<script defer src="https://embed.cab-it.ro/v1/widget.js" data-assistant="YOUR_ASSISTANT_ID"></script>
+<script defer id="cabai-config" data-assistant="YOUR_ASSISTANT_ID" src="/chat.js"></script>
+~~~
+
+Primul script încarcă widgetul. Al doilea rulează codul tău. Salvează [chat.js](examples/vanilla/chat.js) la rădăcina site-ului și adaugă [butonul din exemplu](examples/vanilla/index.html) în pagină. Când butonul devine activ, apasă-l și verifică dacă se deschide o singură conversație.
+
+[Configurare și operații în browser](docs/Vanilla.ro.md)
+
+## Node.js · npm
+
+În proiectul de pe server, cu Node.js 24, rulează comanda de mai jos.
+
+~~~sh
+npm install @cab-it-expert/cabai-js
+~~~
+
+~~~js
+const { client } = require("@cab-it-expert/cabai-js")
+~~~
+
+Păstrează cheia privată pe server. Pentru exemplele din acest ghid care folosesc fișierul descărcat, înlocuiește doar calea din require cu numele pachetului.
+
+| Compară produsele | Alege un interval liber |
+| --- | --- |
+| ![Magazin](assets/shop.png) | ![Calendar](assets/slots.png) |
 
 ## Încearcă ambele exemple
 
